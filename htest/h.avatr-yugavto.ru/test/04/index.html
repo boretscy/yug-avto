@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Адаптивная страница с модальным окном регистрации</title>
+  <link rel="stylesheet"  href="assets/css/main.css">
+</head>
+<body>
+  <header>
+    <h1>Добро пожаловать на нашу адаптивную страницу</h1>
+  </header>
+  <main>
+    <!-- Пример заголовков и параграфов -->
+    <h2>О нас</h2>
+    <p>
+      Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vivamus lacinia odio vitae
+      vestibulum vestibulum. Cras venenatis euismod malesuada. Nullam ac erat ante.
+    </p>
+    <h3>Наши направления</h3>
+    <p>
+      Integer euismod, urna a fringilla consequat, risus risus luctus urna, nec bibendum
+      sapien purus ac libero.
+    </p>
+    <ul>
+      <li>Направление 1: Поставки и логистика</li>
+      <li>Направление 2: Клиентская поддержка</li>
+      <li>Направление 3: Разработка продуктов</li>
+    </ul>
+    <ol>
+      <li>Шаг 1: Анализ требований</li>
+      <li>Шаг 2: Планирование</li>
+      <li>Шаг 3: Реализация</li>
+      <li>Шаг 4: Тестирование</li>
+    </ol>
+
+    <!-- Контейнер с блоками -->
+    <div class="block-container">
+      <div class="block-item">
+        <h3>Блок 1</h3>
+        <p>
+          Pellentesque habitant morbi tristique senectus et netus et malesuada fames ac turpis egestas.
+        </p>
+      </div>
+      <div class="block-item">
+        <h3>Блок 2</h3>
+        <p>
+          Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.
+        </p>
+      </div>
+      <div class="block-item">
+        <h3>Блок 3</h3>
+        <p>
+          Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.
+        </p>
+      </div>
+      <div class="block-item">
+        <h3>Блок 4</h3>
+        <p>
+          Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.
+        </p>
+      </div>
+      <div class="block-item">
+        <h3>Блок 5</h3>
+        <p>
+          Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.
+        </p>
+      </div>
+      <div class="block-item">
+        <h3>Блок 6</h3>
+        <p>
+          Curabitur non nulla sit amet nisl tempus convallis quis ac lectus.
+        </p>
+      </div>
+      <div class="block-item">
+        <h3>Блок 7</h3>
+        <p>
+          Vivamus suscipit tortor eget felis porttitor volutpat.
+        </p>
+      </div>
+      <div class="block-item">
+        <h3>Блок 8</h3>
+        <p>
+          Quisque velit nisi, pretium ut lacinia in, elementum id enim.
+        </p>
+      </div>
+    </div>
+
+    <!-- Кнопка для открытия модального окна -->
+    <button class="open-modal-btn" id="openModal">Зарегистрироваться</button>
+  </main>
+
+  <!-- Оверлей -->
+  <div id="overlay"></div>
+
+  <!-- Модальное окно -->
+  <div id="modal" aria-hidden="true">
+    <button class="close-modal-btn" id="closeModal">&times;</button>
+    <h2>Регистрация пользователя</h2>
+    <form id="registration-form" novalidate>
+      <!-- ФИО -->
+      <div class="form-group">
+        <label for="fio">ФИО *</label>
+        <input
+          type="text"
+          id="fio"
+          name="fio"
+          placeholder="Иванов Иван Иванович"
+          required
+        />
+      </div>
+      <!-- Email -->
+      <div class="form-group">
+        <label for="email">Email *</label>
+        <input
+          type="email"
+          id="email"
+          name="email"
+          placeholder="example@domain.com"
+          required
+        />
+      </div>
+      <!-- Телефон -->
+      <div class="form-group">
+        <label for="phone">Телефон *</label>
+        <input
+          type="tel"
+          id="phone"
+          name="phone"
+          placeholder="+7 (___) ___-__-__"
+          required
+        />
+      </div>
+      <!-- Дата рождения -->
+      <div class="form-group">
+        <label for="birthdate">Дата рождения *</label>
+        <input
+          type="text"
+          id="birthdate"
+          name="birthdate"
+          placeholder="ДД.MM.ГГГГ"
+          required
+        />
+      </div>
+      <!-- Пароль -->
+      <div class="form-group">
+        <label for="password">Пароль *</label>
+        <input
+          type="password"
+          id="password"
+          name="password"
+          placeholder="Минимум 12 символов"
+          required
+        />
+      </div>
+      <!-- Подтверждение пароля -->
+      <div class="form-group">
+        <label for="confirmPassword">Подтверждение пароля *</label>
+        <input
+          type="password"
+          id="confirmPassword"
+          name="confirmPassword"
+          placeholder="Повторите пароль"
+          required
+        />
+      </div>
+      <!-- Чекбокс согласия -->
+      <div class="form-group">
+        <label>
+          <input type="checkbox" id="consent" name="consent" required />
+          Я согласен(а) на отправку данных *
+        </label>
+      </div>
+      <!-- Кнопка отправки -->
+      <div class="form-actions">
+        <button type="submit" id="submitBtn" disabled>Отправить</button>
+      </div>
+      <!-- Сообщение о результате отправки -->
+      <div id="form-message" role="alert"></div>
+    </form>
+  </div>
+
+  <script src="assets/js/script.js"></script>
+</body>
+</html>

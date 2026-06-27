@@ -1,0 +1,58 @@
+# Bitrix core + uploads
+bitrix/
+upload/
+
+# Composer vendors
+vendor/
+local/php_interface/vendor/
+
+# Media
+*.mp4
+*.png
+*.jpg
+*.jpeg
+*.webp
+*.ico
+*.svg
+
+# Generated
+sitemap*.xml
+vehicles-*.xml
+vehicles-*.yml
+yandex_*.html
+robots.txt
+~*
+
+# Bitrix logs
+log_request/
+
+# Employee vcards (unicode filename issues)
+**/employees/vcards/
+
+# Logs
+*.log
+*.log.*
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+.DS_Store
+
+# Go binaries
+go/bin/
+
+# Go large files
+*.onnx
+
+# Env files
+.env
+
+# Old/leftover
+.gitignore_old
+.git_old
+
+# Secrets (GCP service account key)
+yugavto-*.json

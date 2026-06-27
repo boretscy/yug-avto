@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Тестовая страница с модальным окном</title>
+  <link rel="stylesheet" href="src/css/styles.css">
+</head>
+<body>
+  <header>
+    <h1>Добро пожаловать на тестовую страницу</h1>
+  </header>
+  <main>
+    <section>
+      <h2>Основной контент</h2>
+      <p>Это тестовая страница с типовыми элементами.</p>
+      <ul>
+        <li>Пункт списка 1</li>
+        <li>Пункт списка 2</li>
+        <li>Пункт списка 3</li>
+      </ul>
+    </section>
+    <section>
+      <h3>Блоки с адаптивным расположением</h3>
+      <div class="grid-container">
+        <div class="grid-item">Блок 1</div>
+        <div class="grid-item">Блок 2</div>
+        <div class="grid-item">Блок 3</div>
+        <div class="grid-item">Блок 4</div>
+      </div>
+    </section>
+    <button id="openModalBtn" class="btn">Открыть форму регистрации</button>
+  </main>
+
+  <footer>
+<!-- Модальное окно -->
+  <div class="modal-overlay" id="modalOverlay">
+    <div class="modal" id="modal">
+      <button class="close-btn" id="closeModalBtn">×</button>
+      <h2>Регистрация</h2>
+      <form id="registrationForm">
+        <div class="form-group">
+          <label for="fullName">ФИО*</label>
+          <input type="text" id="fullName" name="fullName" placeholder="Иванов Иван Иванович" required>
+          <span class="error-message">Только кириллица и пробелы</span>
+        </div>
+        <div class="form-group">
+          <label for="email">Email*</label>
+          <input type="email" id="email" name="email" placeholder="example@mail.com" required>
+          <span class="error-message">Некорректный email</span>
+        </div>
+        <div class="form-group">
+          <label for="phone">Телефон*</label>
+          <input type="tel" id="phone" name="phone" placeholder="+7 (999) 999-99-99" required>
+          <span class="error-message">Некорректный телефон</span>
+        </div>
+        <div class="form-group">
+          <label for="birthDate">Дата рождения</label>
+          <input type="date" id="birthDate" name="birthDate">
+        </div>
+        <div class="form-group">
+          <label for="password">Пароль*</label>
+          <input type="password" id="password" name="password" placeholder="Не менее 12 символов" required>
+          <span class="error-message">Пароль слишком слабый</span>
+        </div>
+        <div class="form-group">
+          <label for="confirmPassword">Подтверждение пароля*</label>
+          <input type="password" id="confirmPassword" name="confirmPassword" placeholder="Повторите пароль" required>
+          <span class="error-message">Пароли не совпадают</span>
+        </div>
+        <div class="form-group checkbox-group">
+          <input type="checkbox" id="agree" name="agree" required>
+          <label for="agree">Я согласен на обработку данных*</label>
+          <span class="error-message">Обязательное поле</span>
+        </div>
+        <button type="submit" id="submitBtn" class="btn" disabled>Отправить</button>
+      </form>
+    </div>
+  </div>
+  </footer>
+  
+  <script src="src/js/script.js"></script>
+</body>
+</html>

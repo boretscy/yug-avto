@@ -1,0 +1,215 @@
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    line-height: 1.6;
+    background-color: #f5f5f5;
+    color: #333;
+  }
+  header {
+    background-color: #4a90e2;
+    color: #fff;
+    padding: 1rem;
+    text-align: center;
+  }
+  main {
+    padding: 1rem;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+  h1, h2, h3 {
+    margin-top: 1.5rem;
+    margin-bottom: 0.5rem;
+  }
+  p {
+    margin-bottom: 1rem;
+  }
+  ul, ol {
+    margin-left: 1.5rem;
+    margin-bottom: 1rem;
+  }
+  .block-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin-top: 1rem;
+  }
+  .block-item {
+    background-color: #fff;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    padding: 1rem;
+    box-sizing: border-box;
+    flex: 1 1 100%;
+  }
+  /* По умолчанию (меньше 768px) - 1 в ряд */
+  /* От 768px до 785px */
+  @media (min-width: 768px) and (max-width: 785px) {
+    .block-item {
+      flex: 1 1 100%;
+    }
+  }
+  /* От 786px до 1023px - 2 в ряд */
+  @media (min-width: 786px) and (max-width: 1023px) {
+    .block-item {
+      flex: 1 1 calc(50% - 1rem);
+    }
+  }
+  /* От 1024px до 1366px - 3 в ряд */
+  @media (min-width: 1024px) and (max-width: 1366px) {
+    .block-item {
+      flex: 1 1 calc(33.333% - 1rem);
+    }
+  }
+  /* Более 1366px - 4 в ряд */
+  @media (min-width: 1367px) {
+    .block-item {
+      flex: 1 1 calc(25% - 1rem);
+    }
+  }
+
+  @media (max-width:768px){
+    #modal {
+      width: 85vw !important;
+      }
+  }
+
+  .open-modal-btn {
+    display: inline-block;
+    margin: 2rem 0;
+    padding: 0.75rem 1.5rem;
+    background-color: #e94e77;
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+  }
+  .open-modal-btn:hover {
+    background-color: #d84368;
+  }
+  #overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background-color: rgba(0, 0, 0, 0.5);
+    backdrop-filter: blur(5px);
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.3s ease;
+    z-index: 100;
+  }
+  #overlay.active {
+    opacity: 1;
+    visibility: visible;
+  }
+  #modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 100vh;
+    width: 25vw;
+    max-width: 400px;
+    background-color: #fff;
+    box-shadow: 2px 0 10px rgba(0, 0, 0, 0.1);
+    transform: translateX(-100%);
+    transition: transform 0.3s ease;
+    z-index: 200;
+    display: flex;
+    flex-direction: column;
+    padding: 1.5rem;
+    box-sizing: border-box;
+  }
+  #modal.active {
+    transform: translateX(0);
+  }
+  .close-modal-btn {
+    align-self: flex-end;
+    background: none;
+    border: none;
+    font-size: 1.25rem;
+    cursor: pointer;
+    color: #555;
+  }
+  .close-modal-btn:hover {
+    color: #000;
+  }
+  #registration-form {
+    display: flex;
+    flex-direction: column;
+    margin-top: 1rem;
+    flex: 1;
+    overflow-y: auto;
+  }
+  #registration-form label {
+    margin-top: 0.75rem;
+    margin-bottom: 0.25rem;
+    font-weight: bold;
+  }
+  #registration-form input[type="text"],
+  #registration-form input[type="email"],
+  #registration-form input[type="tel"],
+  #registration-form input[type="date"],
+  #registration-form input[type="password"] {
+    padding: 0.5rem;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    font-size: 1rem;
+    box-sizing: border-box;
+  }
+  #registration-form input[type="checkbox"] {
+    margin-right: 0.5rem;
+    transform: scale(1.2);
+  }
+  #registration-form .form-group {
+    margin-bottom: 0.5rem;
+  }
+  #registration-form .form-actions {
+    margin-top: 1.5rem;
+    display: flex;
+    justify-content: center;
+  }
+  #registration-form button[type="submit"] {
+    padding: 0.75rem 1.5rem;
+    font-size: 1rem;
+    background-color: #4a90e2;
+    color: #fff;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+  }
+  #registration-form button[type="submit"]:disabled {
+    background-color: #aaa;
+    cursor: not-allowed;
+  }
+  #registration-form button[type="submit"]:not(:disabled):hover {
+    background-color: #3a78c2;
+  }
+  #registration-form input.valid {
+    border-color: #2ecc71;
+    background-color: #eafaf1;
+  }
+  #registration-form input.invalid {
+    border-color: #e74c3c;
+    background-color: #fdecea;
+  }
+  #form-message {
+    margin-top: 1rem;
+    padding: 0.75rem;
+    border-radius: 5px;
+    display: none;
+    font-weight: bold;
+  }
+  #form-message.success {
+    background-color: #eafaf1;
+    color: #27ae60;
+    border: 1px solid #2ecc71;
+  }
+  #form-message.error {
+    background-color: #fdecea;
+    color: #c0392b;
+    border: 1px solid #e74c3c;
+  }

@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Адаптивная страница с модальным окном</title>
+    <link rel="stylesheet" href="styles.css">
+      <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery.mask/1.14.16/jquery.mask.min.js"></script>
+</head>
+<body>
+    <header class="header">
+        <h1>Добро пожаловать на наш сайт</h1>
+        <p>Исследуйте наши возможности и присоединяйтесь к сообществу</p>
+    </header>
+
+    <main class="main-content">
+        <section class="intro">
+            <h2>О нашем проекте</h2>
+            <p>Мы создаем инновационные решения для современных проблем. Наша команда состоит из профессионалов, которые стремятся сделать мир лучше.</p>
+            
+            <button id="openModal" class="cta-button">Присоединиться</button>
+        </section>
+
+        <section class="features">
+            <h2>Наши преимущества</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <h3>Качество</h3>
+                    <p>Мы гарантируем высочайшее качество всех наших продуктов и услуг.</p>
+                    <ul>
+                        <li>Сертифицированные материалы</li>
+                        <li>Профессиональная команда</li>
+                        <li>Гарантия 5 лет</li>
+                    </ul>
+                </div>
+                <div class="feature-card">
+                    <h3>Инновации</h3>
+                    <p>Постоянно развиваемся и внедряем новые технологии.</p>
+                    <ol>
+                        <li>Исследования и разработки</li>
+                        <li>Современные методики</li>
+                        <li>Адаптация под рынок</li>
+                    </ol>
+                </div>
+                <div class="feature-card">
+                    <h3>Поддержка</h3>
+                    <p>Наша служба поддержки работает 24/7 для решения ваших вопросов.</p>
+                    <ul>
+                        <li>Онлайн-чат</li>
+                        <li>Телефонная поддержка</li>
+                        <li>База знаний</li>
+                    </ul>
+                </div>
+                <div class="feature-card">
+                    <h3>Доступность</h3>
+                    <p>Наши решения доступны каждому, независимо от местоположения.</p>
+                    <ol>
+                        <li>Мультиязычная поддержка</li>
+                        <li>Адаптивные тарифы</li>
+                        <li>Глобальное покрытие</li>
+                    </ol>
+                </div>
+            </div>
+        </section>
+
+        <section class="details">
+            <h2>Подробнее о нас</h2>
+            <p>Наша компания была основана в 2010 году с целью создания инновационных решений для повседневных задач. С тех пор мы выросли в международную организацию с офисами в 12 странах.</p>
+            <h3>Наши ценности</h3>
+            <ul>
+                <li>Честность и прозрачность</li>
+                <li>Клиентоориентированность</li>
+                <li>Непрерывное совершенствование</li>
+            </ul>
+        </section>
+    </main>
+
+    <div id="overlay" class="modal-overlay hidden"></div>
+
+    <div id="modal" class="modal hidden">
+        <button id="closeModal" class="close-button">&times;</button>
+        <h2>Регистрация</h2>
+        <form id="registerForm" class="registration-form">
+            <div class="form-group">
+                <label for="fullName">ФИО*</label>
+                <input type="text" id="fullName" name="fio" placeholder="Иванов Иван Иванович" required>
+                <span class="error-message"></span>
+            </div>
+            
+            <div class="form-group">
+                <label for="email">Email*</label>
+                <input type="email" id="email" name="email" placeholder="example@domain.com" required>
+                <span class="error-message"></span>
+            </div>
+            
+            <div class="form-group">
+                <label for="phone">Телефон</label>
+                <input type="tel" id="phone" name="phone" placeholder="+7 (999) 999-99-99">
+                <span class="error-message"></span>
+            </div>
+            
+            <div class="form-group">
+                <label for="birthDate">Дата рождения</label>
+                <input type="text" id="birthDate" name="birth" placeholder="дд.мм.гггг">
+                <span class="error-message"></span>
+            </div>
+            
+            <div class="form-group">
+                <label for="password">Пароль*</label>
+                <input type="password" id="password" name="password" placeholder="Не менее 12 символов" required>
+                <span class="error-message"></span>
+            </div>
+            
+            <div class="form-group">
+                <label for="confirmPassword">Подтверждение пароля*</label>
+                <input type="password" id="confirmPassword" name="confirmPassword" placeholder="Повторите пароль" required>
+                <span class="error-message"></span>
+            </div>
+            
+            <div class="form-group checkbox-group">
+                <input type="checkbox" id="agreement" name="agreement" required>
+                <label for="agreement">Я согласен на обработку персональных данных*</label>
+                <span class="error-message"></span>
+            </div>
+            
+            <button type="submit" id="submitButton" class="submit-button" disabled>Отправить</button>
+        </form>
+    </div>
+
+    <div id="resultModal" class="result-modal hidden">
+        <div class="result-content">
+            <button id="closeResultModal" class="close-button">&times;</button>
+            <h2 id="resultTitle"></h2>
+            <div id="resultData" class="result-data"></div>
+            <button id="resultOkButton" class="ok-button">OK</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

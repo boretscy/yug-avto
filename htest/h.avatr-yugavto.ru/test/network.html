@@ -1,0 +1,155 @@
+<html>
+    <head>
+        <meta charset="utf-8">
+        
+            <script src="lib/bindings/utils.js"></script>
+            <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/vis-network/9.1.2/dist/dist/vis-network.min.css" integrity="sha512-WgxfT5LWjfszlPHXRmBWHkV2eceiWTOBvrKCNbdgDYTHrT2AeLCGbF4sZlZw3UMN3WtL0tGUoIAKsu8mllg/XA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+            <script src="https://cdnjs.cloudflare.com/ajax/libs/vis-network/9.1.2/dist/vis-network.min.js" integrity="sha512-LnvoEWDFrqGHlHmDD2101OrLcbsfkrzoSpvtSQtxK3RMnRV0eOkhhBN2dXHKRrUU8p2DGRTk35n4O8nWSVe1mQ==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+            
+        
+<center>
+<h1></h1>
+</center>
+
+<!-- <link rel="stylesheet" href="../node_modules/vis/dist/vis.min.css" type="text/css" />
+<script type="text/javascript" src="../node_modules/vis/dist/vis.js"> </script>-->
+        <link
+          href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0-beta3/dist/css/bootstrap.min.css"
+          rel="stylesheet"
+          integrity="sha384-eOJMYsd53ii+scO/bJGFsiCZc+5NDVN2yr8+0RDqr0Ql0h+rP48ckxlpbzKgwra6"
+          crossorigin="anonymous"
+        />
+        <script
+          src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0-beta3/dist/js/bootstrap.bundle.min.js"
+          integrity="sha384-JEW9xMcG8R+pH31jmWH6WWP0WintQrMb4s7ZOdauHnUtxwoG2vI5DkLtS3qm9Ekf"
+          crossorigin="anonymous"
+        ></script>
+
+
+        <center>
+          <h1></h1>
+        </center>
+        <style type="text/css">
+
+             #mynetwork {
+                 width: 100%;
+                 height: 600px;
+                 background-color: #ffffff;
+                 border: 1px solid lightgray;
+                 position: relative;
+                 float: left;
+             }
+
+             
+
+             
+
+             
+        </style>
+    </head>
+
+
+    <body>
+        <div class="card" style="width: 100%">
+            
+            
+            <div id="mynetwork" class="card-body"></div>
+        </div>
+
+        
+        
+
+        <script type="text/javascript">
+
+              // initialize global variables.
+              var edges;
+              var nodes;
+              var allNodes;
+              var allEdges;
+              var nodeColors;
+              var originalNodes;
+              var network;
+              var container;
+              var options, data;
+              var filter = {
+                  item : '',
+                  property : '',
+                  value : []
+              };
+
+              
+
+              
+
+              // This method is responsible for drawing the graph, returns the drawn network
+              function drawGraph() {
+                  var container = document.getElementById('mynetwork');
+
+                  
+
+                  // parsing and collecting nodes and edges from the python
+                  nodes = new vis.DataSet([{"color": "blue", "id": "1879", "label": "\u0410\u043d\u0434\u0440\u0435\u0439 \u0411\u0443\u0446\u0430\u043b\u043e", "shape": "dot", "title": "\u0410\u043d\u0434\u0440\u0435\u0439 \u0411\u0443\u0446\u0430\u043b\u043e"}, {"color": "green", "id": "41667", "label": "\u0416\u0435\u0441\u0442\u043a\u0438\u0439 \u0434\u0438\u0441\u043a Seagate ST4000VN000", "shape": "dot", "title": "\u0416\u0435\u0441\u0442\u043a\u0438\u0439 \u0434\u0438\u0441\u043a Seagate ST4000VN000"}, {"color": "green", "id": "43010", "label": "Philips 247E3LH", "shape": "dot", "title": "Philips 247E3LH"}, {"color": "green", "id": "43011", "label": "Philips 247E", "shape": "dot", "title": "Philips 247E"}, {"color": "green", "id": "43012", "label": "HP P2055", "shape": "dot", "title": "HP P2055"}, {"color": "green", "id": "43013", "label": "YIT", "shape": "dot", "title": "YIT"}, {"color": "yellow", "id": "50951", "label": "FOXCONN 500W", "shape": "dot", "title": "FOXCONN 500W"}, {"color": "yellow", "id": "50952", "label": "Gigabyte GA-Z77-DS3H", "shape": "dot", "title": "Gigabyte GA-Z77-DS3H"}, {"color": "yellow", "id": "50957", "label": "intel core i5-3570", "shape": "dot", "title": "intel core i5-3570"}, {"color": "yellow", "id": "50954", "label": "Crucial 4Gb", "shape": "dot", "title": "Crucial 4Gb"}, {"color": "yellow", "id": "50953", "label": "Crucial 4Gb", "shape": "dot", "title": "Crucial 4Gb"}, {"color": "yellow", "id": "50956", "label": "NVIDIA GeForce GTX 750", "shape": "dot", "title": "NVIDIA GeForce GTX 750"}, {"color": "yellow", "id": "50955", "label": "intel 120 Gb SSD", "shape": "dot", "title": "intel 120 Gb SSD"}, {"color": "green", "id": "43014", "label": "\u0418\u0411\u041f APC BK500-RS", "shape": "dot", "title": "\u0418\u0411\u041f APC BK500-RS"}, {"color": "green", "id": "43015", "label": "Jabra 930 Pro", "shape": "dot", "title": "Jabra 930 Pro"}, {"color": "green", "id": "43016", "label": "\u041a\u043e\u043b\u043e\u043d\u043a\u0438 Microlab Solo1", "shape": "dot", "title": "\u041a\u043e\u043b\u043e\u043d\u043a\u0438 Microlab Solo1"}, {"color": "green", "id": "43018", "label": "HSM Classic 108.2", "shape": "dot", "title": "HSM Classic 108.2"}, {"color": "green", "id": "43365", "label": "Jabra 930 Pro", "shape": "dot", "title": "Jabra 930 Pro"}, {"color": "green", "id": "46496", "label": "ViewSonic VA903b", "shape": "dot", "title": "ViewSonic VA903b"}, {"color": "green", "id": "81704", "label": "HP 24o", "shape": "dot", "title": "HP 24o"}, {"color": "green", "id": "81795", "label": "\u041a\u043e\u043b\u043e\u043d\u043a\u0438 SVEN SPS-575 (\u0411\u0443\u0446\u0430\u043b\u043e \u0410.)", "shape": "dot", "title": "\u041a\u043e\u043b\u043e\u043d\u043a\u0438 SVEN SPS-575 (\u0411\u0443\u0446\u0430\u043b\u043e \u0410.)"}, {"color": "green", "id": "90127", "label": "SAMSUNG 860 EVO 250 Gb SSD (\u0411\u0443\u0446\u0430\u043b\u043e \u0410.)", "shape": "dot", "title": "SAMSUNG 860 EVO 250 Gb SSD (\u0411\u0443\u0446\u0430\u043b\u043e \u0410.)"}, {"color": "green", "id": "189882", "label": "Micr\u043esoft LifeCam", "shape": "dot", "title": "Micr\u043esoft LifeCam"}, {"color": "green", "id": "189892", "label": "Micr\u043esoft LifeCam", "shape": "dot", "title": "Micr\u043esoft LifeCam"}, {"color": "green", "id": "212316", "label": "HP 600GB", "shape": "dot", "title": "HP 600GB"}, {"color": "green", "id": "212317", "label": "HP 600GB", "shape": "dot", "title": "HP 600GB"}, {"color": "green", "id": "218751", "label": "\u0416\u0435\u0441\u0442\u043a\u0438\u0439 \u0434\u0438\u0441\u043a HP MSA 4TB", "shape": "dot", "title": "\u0416\u0435\u0441\u0442\u043a\u0438\u0439 \u0434\u0438\u0441\u043a HP MSA 4TB"}, {"color": "green", "id": "220051", "label": "1\u0421-\u0411\u0438\u0442\u0440\u0438\u043a\u044124 SIP-\u043a\u043e\u043d\u043d\u0435\u043a\u0442\u043e\u0440 ", "shape": "dot", "title": "1\u0421-\u0411\u0438\u0442\u0440\u0438\u043a\u044124 SIP-\u043a\u043e\u043d\u043d\u0435\u043a\u0442\u043e\u0440 "}, {"color": "green", "id": "331010", "label": "\u041f\u043b\u0430\u0442\u0430 \u0443\u043f\u0440\u0430\u0432\u043b\u0435\u043d\u0438\u044f APC", "shape": "dot", "title": "\u041f\u043b\u0430\u0442\u0430 \u0443\u043f\u0440\u0430\u0432\u043b\u0435\u043d\u0438\u044f APC"}, {"color": "green", "id": "331011", "label": "\u041f\u043b\u0430\u0442\u0430 \u0443\u043f\u0440\u0430\u0432\u043b\u0435\u043d\u0438\u044f APC", "shape": "dot", "title": "\u041f\u043b\u0430\u0442\u0430 \u0443\u043f\u0440\u0430\u0432\u043b\u0435\u043d\u0438\u044f APC"}, {"color": "green", "id": "331012", "label": "\u041f\u043b\u0430\u0442\u0430 \u0443\u043f\u0440\u0430\u0432\u043b\u0435\u043d\u0438\u044f APC", "shape": "dot", "title": "\u041f\u043b\u0430\u0442\u0430 \u0443\u043f\u0440\u0430\u0432\u043b\u0435\u043d\u0438\u044f APC"}, {"color": "green", "id": "346495", "label": "\u0418\u0411\u041f \u0421\u0418\u041f\u04113\u041a\u0410", "shape": "dot", "title": "\u0418\u0411\u041f \u0421\u0418\u041f\u04113\u041a\u0410"}, {"color": "green", "id": "346496", "label": "\u0411\u0430\u0442\u0430\u0440\u0435\u0439\u043d\u044b\u0439 \u043c\u043e\u0434\u0443\u043b\u044c \u0411\u041c\u0421\u0418\u041f\u04112-3\u041a\u0410", "shape": "dot", "title": "\u0411\u0430\u0442\u0430\u0440\u0435\u0439\u043d\u044b\u0439 \u043c\u043e\u0434\u0443\u043b\u044c \u0411\u041c\u0421\u0418\u041f\u04112-3\u041a\u0410"}, {"color": "green", "id": "346497", "label": "\u0411\u0430\u0442\u0430\u0440\u0435\u0439\u043d\u044b\u0439 \u043c\u043e\u0434\u0443\u043b\u044c \u0411\u041c\u0421\u0418\u041f\u04112-3\u041a\u0410", "shape": "dot", "title": "\u0411\u0430\u0442\u0430\u0440\u0435\u0439\u043d\u044b\u0439 \u043c\u043e\u0434\u0443\u043b\u044c \u0411\u041c\u0421\u0418\u041f\u04112-3\u041a\u0410"}, {"color": "green", "id": "346498", "label": "\u041a\u0430\u0440\u0442\u0430 \u0443\u0434\u0430\u043b\u0435\u043d\u043d\u043e\u0433\u043e \u0443\u043f\u0440\u0430\u0432\u043b\u0435\u043d\u0438\u044f SNMP Mini", "shape": "dot", "title": "\u041a\u0430\u0440\u0442\u0430 \u0443\u0434\u0430\u043b\u0435\u043d\u043d\u043e\u0433\u043e \u0443\u043f\u0440\u0430\u0432\u043b\u0435\u043d\u0438\u044f SNMP Mini"}, {"color": "green", "id": "357431", "label": "\u041d\u043e\u0443\u0442\u0431\u0443\u043a Huawei MateBook", "shape": "dot", "title": "\u041d\u043e\u0443\u0442\u0431\u0443\u043a Huawei MateBook"}, {"color": "green", "id": "364284", "label": "\u041d\u0430\u043a\u043e\u043f\u0438\u0442\u0435\u043b\u044c HDD ", "shape": "dot", "title": "\u041d\u0430\u043a\u043e\u043f\u0438\u0442\u0435\u043b\u044c HDD "}, {"color": "green", "id": "364285", "label": "\u041d\u0430\u043a\u043e\u043f\u0438\u0442\u0435\u043b\u044c HDD ", "shape": "dot", "title": "\u041d\u0430\u043a\u043e\u043f\u0438\u0442\u0435\u043b\u044c HDD "}, {"color": "green", "id": "364286", "label": "\u041d\u0430\u043a\u043e\u043f\u0438\u0442\u0435\u043b\u044c HDD ", "shape": "dot", "title": "\u041d\u0430\u043a\u043e\u043f\u0438\u0442\u0435\u043b\u044c HDD "}, {"color": "green", "id": "364287", "label": "\u041d\u0430\u043a\u043e\u043f\u0438\u0442\u0435\u043b\u044c HDD ", "shape": "dot", "title": "\u041d\u0430\u043a\u043e\u043f\u0438\u0442\u0435\u043b\u044c HDD "}]);
+                  edges = new vis.DataSet([{"from": "1879", "to": "41667"}, {"from": "1879", "to": "43010"}, {"from": "1879", "to": "43011"}, {"from": "1879", "to": "43012"}, {"from": "1879", "to": "43013"}, {"from": "50951", "to": "43013"}, {"from": "50952", "to": "43013"}, {"from": "50957", "to": "43013"}, {"from": "50954", "to": "43013"}, {"from": "50953", "to": "43013"}, {"from": "50956", "to": "43013"}, {"from": "50955", "to": "43013"}, {"from": "1879", "to": "43014"}, {"from": "1879", "to": "43015"}, {"from": "1879", "to": "43016"}, {"from": "1879", "to": "43018"}, {"from": "1879", "to": "43365"}, {"from": "1879", "to": "46496"}, {"from": "1879", "to": "50951"}, {"from": "1879", "to": "50952"}, {"from": "1879", "to": "50953"}, {"from": "1879", "to": "50954"}, {"from": "1879", "to": "50955"}, {"from": "1879", "to": "50956"}, {"from": "1879", "to": "50957"}, {"from": "1879", "to": "81704"}, {"from": "1879", "to": "81795"}, {"from": "1879", "to": "90127"}, {"from": "1879", "to": "189882"}, {"from": "1879", "to": "189892"}, {"from": "1879", "to": "212316"}, {"from": "1879", "to": "212317"}, {"from": "1879", "to": "218751"}, {"from": "1879", "to": "220051"}, {"from": "1879", "to": "331010"}, {"from": "1879", "to": "331011"}, {"from": "1879", "to": "331012"}, {"from": "1879", "to": "346495"}, {"from": "1879", "to": "346496"}, {"from": "1879", "to": "346497"}, {"from": "1879", "to": "346498"}, {"from": "1879", "to": "357431"}, {"from": "1879", "to": "364284"}, {"from": "1879", "to": "364285"}, {"from": "1879", "to": "364286"}, {"from": "1879", "to": "364287"}]);
+
+                  nodeColors = {};
+                  allNodes = nodes.get({ returnType: "Object" });
+                  for (nodeId in allNodes) {
+                    nodeColors[nodeId] = allNodes[nodeId].color;
+                  }
+                  allEdges = edges.get({ returnType: "Object" });
+                  // adding nodes and edges to the graph
+                  data = {nodes: nodes, edges: edges};
+
+                  var options = {
+    "configure": {
+        "enabled": false
+    },
+    "edges": {
+        "color": {
+            "inherit": true
+        },
+        "smooth": {
+            "enabled": true,
+            "type": "dynamic"
+        }
+    },
+    "interaction": {
+        "dragNodes": true,
+        "hideEdgesOnDrag": false,
+        "hideNodesOnDrag": false
+    },
+    "physics": {
+        "enabled": true,
+        "stabilization": {
+            "enabled": true,
+            "fit": true,
+            "iterations": 1000,
+            "onlyDynamicEdges": false,
+            "updateInterval": 50
+        }
+    }
+};
+
+                  
+
+
+                  
+
+                  network = new vis.Network(container, data, options);
+
+                  
+
+                  
+
+                  
+
+
+                  
+
+                  return network;
+
+              }
+              drawGraph();
+        </script>
+    </body>
+</html>
